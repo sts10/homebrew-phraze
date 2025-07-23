@@ -1,9 +1,9 @@
 class Phraze < Formula
   desc "Generate random passphrases"
   homepage "https://sts10.github.io/2023/10/24/phraze-passphrase-generator.html"
-  version "0.3.23" # used in test and must be updated per release
+  version "0.3.24" # used in test and must be updated per release
   url "https://github.com/sts10/phraze/archive/refs/tags/v#{version}.tar.gz"
-  sha256 "57e4f686a3fdd914642d2794aaa73cc43782268cb6159c617573ddce8aac4994"
+  sha256 "ee3c889060be53d998567c1a9fd8b4af8e0abb3104021f2052a7ac6e1df310ee"
   license "MPL-2.0"
 
   depends_on "rust" => :build
