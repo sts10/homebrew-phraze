@@ -1,0 +1,36 @@
+name: Update formula
+
+on:
+  schedule:
+    - cron: "6 6 * * *" # daily at 6:06 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-formula
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Bump formula to the latest release
+        id: bump
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(.github/scripts/update-formula.sh Formula/phraze.rb)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Commit and push
+        if: steps.bump.outputs.version != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/phraze.rb
+          git commit -m "phraze ${{ steps.bump.outputs.version }}"
+          git push
