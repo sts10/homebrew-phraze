@@ -26,7 +26,7 @@ class Phraze < Formula
   end
 
   def install
-    bin.install "phraze"
+    bin.install Dir["*/phraze"].first
   end
 
   test do
